@@ -74,3 +74,19 @@ if (sky) {
   }
   addEventListener('resize', init); init(); draw();
 }
+
+// Discord-Widget: wer ist gerade online (nur wenn das Widget im Discord aktiv ist)
+const dcBox = document.getElementById('dcteam');
+if (dcBox) {
+  fetch('https://discord.com/api/guilds/1582747811663970506/widget.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.members) return;
+    document.getElementById('dcn').textContent = d.presence_count + ' Mitglieder online';
+    const box = document.getElementById('dcm');
+    d.members.slice(0, 40).forEach(m => {
+      const s = document.createElement('span'), i = document.createElement('img');
+      i.src = m.avatar_url; i.alt = ''; i.loading = 'lazy';
+      s.append(i, m.username); box.append(s);
+    });
+    dcBox.hidden = false;
+  }).catch(() => {});
+}
